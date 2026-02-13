@@ -1,0 +1,269 @@
+/* AddCar.css - Premium 5-Star Form Styling */
+:root {
+  --primary: #4361ee;
+  --primary-hover: #3a56d4;
+  --error: #ef233c;
+  --success: #2b9348;
+  --dark: #2b2d42;
+  --medium: #6b7280;
+  --light-gray: #e5e7eb;
+  --white: #ffffff;
+  --border-radius: 8px;
+  --transition: all 0.25s ease;
+}
+
+/* Base Container */
+.add-car {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+.add-car h1 {
+  text-align: center;
+  color: var(--dark);
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  position: relative;
+}
+
+.add-car h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+/* Form Structure */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Form Groups - One per row */
+.form-group {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Unified Input Styles */
+input:not([type="file"]),
+textarea,
+.custom-select select,
+input[type="file"] {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid var(--light-gray);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  color: var(--dark);
+  background: var(--white);
+  transition: var(--transition);
+  box-sizing: border-box;
+  margin: 0; /* Remove any default margins */
+}
+
+/* Consistent Heights */
+input:not([type="file"]),
+.custom-select select {
+  height: 50px;
+}
+
+.form-group textarea {
+  min-height: 120px;
+  width: 100%;
+  resize: vertical;
+}
+
+/* Focus States */
+input:focus,
+textarea:focus,
+.custom-select select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+
+/* Custom Select */
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: none;
+  width: 100%;
+}
+
+.select-arrow {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--medium);
+  /* font-size: 0.7rem; */
+}
+
+/* File Input Styling */
+input[type="file"] {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  border: 1px dashed var(--light-gray);
+  border-radius: var(--border-radius);
+  background: #f9fafb;
+  transition: var(--transition);
+}
+
+input[type="file"]:hover {
+  border-color: var(--primary);
+  background: rgba(67, 97, 238, 0.05);
+}
+
+/* Image Previews */
+.image-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.image-preview img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--light-gray);
+  transition: var(--transition);
+}
+
+.image-preview img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 0.5rem;
+  letter-spacing: 0.25px;
+}
+
+.submit-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Alert Messages */
+.alert {
+  padding: 1rem 1.25rem;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+}
+
+.alert.error {
+  background-color: #fee2e2;
+  color: var(--error);
+}
+
+.alert.error::before {
+  background-color: var(--error);
+}
+
+.alert.success {
+  background-color: #dcfce7;
+  color: var(--success);
+}
+
+.alert.success::before {
+  background-color: var(--success);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .add-car {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  .add-car h1 {
+    font-size: 1.75rem;
+  }
+  
+  input:not([type="file"]),
+  textarea,
+  .custom-select select,
+  input[type="file"] {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Micro-interactions */
+input:not([type="file"]):hover,
+textarea:hover,
+.custom-select select:hover {
+  border-color: #9ca3af;
+}
+
+/* Disabled state */
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Input placeholder styling */
+::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
